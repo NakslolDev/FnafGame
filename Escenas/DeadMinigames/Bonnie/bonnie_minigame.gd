@@ -276,9 +276,9 @@ func _on_stage_2_body_entered(body: Node2D) -> void:
 			#1: stage_2_start()
 			#2: stage_3_start()
 
+func _on_foxy_stage_3_dead() -> void:
+	end_minigame()
+
 func end_minigame():
 	Global.dm_unlocks["fuse"] = fuse_item_collected
 	get_parent().complete()
-
-func _on_foxy_stage_3_dead() -> void:
-	end_minigame()

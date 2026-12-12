@@ -8,7 +8,7 @@ var minigame_scene: Node
 @onready var animatronic := Global.killed_by
 
 func _ready() -> void:
-	#animatronic = "bonnie"
+	animatronic = "chica"
 	print("Current anim: ", animatronic)
 	print("Enter -> complete | Space -> Save | Esc to exit")
 	load_minigame()
@@ -18,8 +18,18 @@ func load_minigame():
 		"bonnie":
 			minigame_scene = minigames[0].instantiate()
 			add_child(minigame_scene)
+		"chica":
+			minigame_scene = minigames[1].instantiate()
+			add_child(minigame_scene)
 		_:
 			autocomplete = true
+
+@export var chica_easter_egg: PackedScene
+func load_chica_easter_egg():
+	autocomplete = false #por si acaso
+	minigame_scene = chica_easter_egg.instantiate()
+	add_child(minigame_scene)
+
 
 @export var autocomplete := false
 func _input(event: InputEvent) -> void:

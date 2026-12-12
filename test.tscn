@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1v48rk6q3kg1"]
+
+[ext_resource type="Script" uid="uid://lt2j0u1nhx8y" path="res://test.gd" id="1_8uh7m"]
+[ext_resource type="Script" uid="uid://dd5o3jy3q4kkj" path="res://scripts/Global/SecondaryProcess.gd" id="2_6uqi0"]
+
+[node name="Test" type="Node" unique_id=1762457382]
+script = ExtResource("1_8uh7m")
+secondary_process = ExtResource("2_6uqi0")

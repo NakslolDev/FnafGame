@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 @export var super_speed := false
 
-const FRAMES_ANIMATION := 2
-const HALT_ADD := 2
+const FRAMES_ANIMATION := 3
+const HALT_ADD := 3
 const SPEED := 2
 
 var frame_counter: int = 0
@@ -13,14 +13,23 @@ var halt: bool = true
 @export var timer: Timer
 
 var limit_movement: bool = false
+const LIMIT_MOVEMENT_SPEED_RED := 0.25
+var stop: bool = false
 
 func _ready() -> void:
 	if super_speed:
-		timer.wait_time = 0.05
+		timer.wait_time = 0.02
 
 func tick() -> void:
+
 	var direction := Input.get_vector("A", "D", "W", "S")
 	direction = _unnormalice(direction)
+
+	if stop:
+		direction = Vector2.ZERO
+	elif limit_movement:
+		if direction.x <= 0.0: direction = Vector2.ZERO
+		else: direction = Vector2.RIGHT
 
 	if not move_and_collide(direction * SPEED, true):
 		position += direction * SPEED
@@ -31,7 +40,7 @@ func tick() -> void:
 
 	halt = direction == Vector2.ZERO
 
-	if abs(direction.y) != 0:
+	if abs(direction.y) != 0 or limit_movement:
 		jump_frame = 2
 		if sprite_2d.frame == 1: sprite_2d.frame = 2
 	else:
@@ -65,9 +74,18 @@ func _on_timer_timeout() -> void:
 	skin()
 
 func skin():
+	if limit_movement: return
 	if (frame_counter >= FRAMES_ANIMATION + HALT_ADD * int(halt)):
 		sprite_2d.frame = 0 if sprite_2d.frame == jump_frame else jump_frame
 		frame_counter = 0
+
+func limit_movement_cutscene():
+	timer.wait_time = 1
+	sprite_2d.frame = 0
+	limit_movement = true
+	timer.stop()
+	timer.start()
+
 
 signal teleported
 

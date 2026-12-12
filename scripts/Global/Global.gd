@@ -13,6 +13,7 @@ const partida_rout: String = "partida.json"
 const partida_prov_rout: String = "partida_prov.json"
 const progreso_rout: String = "progreso.json"
 const debug_partida_rout: String = "deb-partida.json"
+const chica_dm_temporal_file: String = "XcAw2dfEoDcw1dfseo38FSo3ewS2.json"
 
 var dead_scene_type := 0
 var killed_by := "none" # bonnie, chica, freddy, foxy. none es cuando no te ha matado nadie
@@ -609,6 +610,19 @@ func existe_algo() -> bool:
 	var path_progress := user_root + progreso_rout
 	print(user_root)
 	return FileAccess.file_exists(path_conf) or FileAccess.file_exists(path_game) or FileAccess.file_exists(path_progress)
+
+
+func create_chica_temporal_file():
+	var path := user_root + chica_dm_temporal_file
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.close()
+
+func find_and_delete(route: String) -> bool:
+	var path := user_root + route
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+		return true
+	else: return false
 
 
 ##misc
@@ -1228,10 +1242,10 @@ func reset_debug():
 ##Warnings
 
 func _ready():
-	push_warning("Beware of current state:
-	Password known active by default"
-	#Custom position on minigame might be active
-	#I to go to death minigame
-	#Bonnie dm hard coded
-	#Bonnie click to skip
+	push_warning("Beware of current state: \n", 
+	"Password known active by defaul \n",
+	"Chica dm hard coded \n",
+	"Chica dm speed and/or instant cutscene \n",
+	"I to go to death minigame \n",
+	#"Custom position on minigame might be active \n",
 	)

@@ -24,6 +24,11 @@ var last_scene: scene = scene.NULL
 @export var _6_am: PackedScene
 
 
+@export_category("Scripts")
+@export var secondary_process: GDScript
+
+@export_category("")
+
 var current_tree_scene: Node
 
 ##general
@@ -41,9 +46,22 @@ func _ready():
 	Global.leer_progreso()
 	Global.leer_partida()
 	
-	change_to_main_menu()
+	set_initial_scene()
 	
 	Global.aply_screen_configuration()
+	
+	#launch_secondary_process()
+
+func set_initial_scene():
+	
+	if Global.find_and_delete(Global.chica_dm_temporal_file):
+		change_to_death_minigame()
+		while changing_scene:
+			await get_tree().physics_frame
+		_manage_dm_on_open("chica")
+	
+	change_to_main_menu()
+
 
 func _act_current_scene(new: scene):
 	last_scene = current_scene
@@ -95,6 +113,11 @@ func _manage_exit_scenes(new: scene): # aquí va la lógica al salir de una esce
 	match current_scene:
 		scene.SHIFT:
 			_manage_exit_minigame(new)
+
+func close_game():
+
+	get_tree().quit()
+
 
 ##main changers
 
@@ -288,6 +311,11 @@ func _manage_6_am():
 		Global.guardar_progreso()
 
 
+func _manage_dm_on_open(who: String):
+	match who:
+		"chica": current_tree_scene.load_chica_easter_egg()
+
+
 const MEDIOCRE_FUNC := "show_mediocre"
 const PARTY_FUNC := "show_party"
 const BAD_FUNC := "show_bad"
@@ -364,6 +392,6 @@ func _process(_delta: float) -> void:
 	else:
 		fps.visible = false
 
-#func _input(event: InputEvent) -> void:
-	#if event.is_action_pressed("Inventario"):
-		#change_to_death_minigame(true)
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("Inventario"):
+		change_to_death_minigame(true)

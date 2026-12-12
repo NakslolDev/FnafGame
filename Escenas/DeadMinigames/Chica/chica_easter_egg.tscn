@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dsqg6bvc3t88w"]
+
+[ext_resource type="Script" uid="uid://6bxqc3qnj1jr" path="res://Escenas/DeadMinigames/Chica/camera_2d_easter_egg.gd" id="1_4rpk3"]
+[ext_resource type="PackedScene" uid="uid://qve0ojqmp6et" path="res://Escenas/DeadMinigames/Chica/character_chica.tscn" id="1_d4qvk"]
+[ext_resource type="Script" uid="uid://gubukc3af0hk" path="res://Escenas/DeadMinigames/Chica/chica_easter_egg.gd" id="1_nk2cy"]
+[ext_resource type="Texture2D" uid="uid://b34ck2uq1o4e7" path="res://assets/Placeholders/Fondo_Negro.png" id="2_2qtih"]
+[ext_resource type="Texture2D" uid="uid://bh33olvuatkq5" path="res://assets/minijuego assets/DMTextureAtlas/MinigameTextureAtlas.png" id="4_2qtih"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 28.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nk2cy"]
+radius = 176.01137
+
+[node name="ChicaEasterEgg" type="Node" unique_id=1907520362 node_paths=PackedStringArray("character_chica", "camera_2d")]
+script = ExtResource("1_nk2cy")
+character_chica = NodePath("CharacterChica")
+camera_2d = NodePath("Camera2D")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=855622810 node_paths=PackedStringArray("character_chica")]
+zoom = Vector2(10, 10)
+script = ExtResource("1_4rpk3")
+character_chica = NodePath("../CharacterChica")
+
+[node name="Blackground" type="Sprite2D" parent="Camera2D" unique_id=11746971]
+scale = Vector2(0.10104166, 0.10185184)
+texture = ExtResource("2_2qtih")
+
+[node name="CharacterChica" parent="." unique_id=1596486510 instance=ExtResource("1_d4qvk")]
+collision_layer = 3
+collision_mask = 3
+
+[node name="GiftTP" type="Node2D" parent="CharacterChica" unique_id=1392267618]
+position = Vector2(-160, -8)
+
+[node name="Gift" type="Sprite2D" parent="." unique_id=1562822252]
+position = Vector2(-160, -8)
+texture = ExtResource("4_2qtih")
+hframes = 2
+vframes = 8
+region_enabled = true
+region_rect = Rect2(208, 0, 48, 192)
+
+[node name="Close" type="Area2D" parent="Gift" unique_id=271207798]
+position = Vector2(0, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gift/Close" unique_id=862976648]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Far" type="Area2D" parent="Gift" unique_id=1693615485]
+position = Vector2(0, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gift/Far" unique_id=861690890]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_nk2cy")
+
+[connection signal="body_entered" from="Gift/Close" to="." method="_on_area_2d_body_entered"]

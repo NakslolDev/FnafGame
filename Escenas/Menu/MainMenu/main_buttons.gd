@@ -77,7 +77,7 @@ func extras():
 	alpha_message.visible = true
 
 func exit():
-	get_tree().quit()
+	menu_principal.scene_handler.close_game()
 
 func _on_play_mouse_entered() -> void:
 	hard_selected = 1

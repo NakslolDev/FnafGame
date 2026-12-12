@@ -4,7 +4,7 @@ extends Camera2D
 
 @export var player: CharacterBody2D
 
-@export var radius := 2.0
+@export var radius := 4.0
 @export var speed := 5.0
 
 func locate(): # No hago _ready porque he de esperar a que se coloque el personaje donde toca
