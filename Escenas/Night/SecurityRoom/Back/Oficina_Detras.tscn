@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://eq3843walx0w" path="res://Escenas/Night/SecurityRoom/Back/Ducts/Ductos_Detras.tscn" id="5_44ow4"]
 [ext_resource type="Texture2D" uid="uid://cegry2air4fvr" path="res://assets/Renders/office/OfficeFlashlight.png" id="6_0jgyy"]
 [ext_resource type="PackedScene" uid="uid://dp1parfdkvu0l" path="res://Escenas/Night/SecurityRoom/Back/FlashlightCharger/Recargar_Linterna.tscn" id="6_m6crn"]
+[ext_resource type="PackedScene" uid="uid://d1be8qmksuywc" path="res://Escenas/Night/SecurityRoom/Monitor/monitor.tscn" id="7_858l0"]
 [ext_resource type="PackedScene" uid="uid://ca84beoc4gvih" path="res://Escenas/Night/SecurityRoom/Back/switches/switch_general.tscn" id="8_0jgyy"]
 [ext_resource type="PackedScene" uid="uid://cdaaqmhunjdv1" path="res://Escenas/Night/SecurityRoom/Back/switches/switch_ventilation.tscn" id="8_i6xdq"]
 [ext_resource type="Texture2D" uid="uid://cbigicttaj4sm" path="res://assets/Placeholders/pictograms/Lightning.png" id="8_vt7d0"]
@@ -67,6 +68,8 @@ region_rect = Rect2(0, 448, 1408, 1984)
 
 [node name="Recargar_Linterna" parent="." unique_id=1461783972 node_paths=PackedStringArray("office_behind") instance=ExtResource("6_m6crn")]
 office_behind = NodePath("..")
+
+[node name="Monitor" parent="." unique_id=152789987 instance=ExtResource("7_858l0")]
 
 [node name="Switches (carpeta)" type="Node2D" parent="." unique_id=775732335]
 

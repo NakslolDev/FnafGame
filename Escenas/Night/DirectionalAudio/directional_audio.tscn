@@ -40,7 +40,7 @@
 [ext_resource type="AudioStream" uid="uid://bpqmc7vohd6gf" path="res://assets/sounds/ToySFX/Pop4.ogg" id="32_ig2k4"]
 [ext_resource type="AudioStream" uid="uid://mh2in0da3o47" path="res://assets/sounds/Linterna Agarrar.mp3" id="36_ljxjf"]
 [ext_resource type="AudioStream" uid="uid://b15n3emnrh5nc" path="res://assets/sounds/Linterna Encajar.mp3" id="37_dg7u0"]
-[ext_resource type="AudioStream" uid="uid://xyb74wr0hlly" path="res://assets/sounds/VHS/En0001.mp3" id="38_dg7u0"]
+[ext_resource type="AudioStream" uid="uid://bpp6sfypv1kka" path="res://assets/sounds/VHS/En0001.mp3" id="38_dg7u0"]
 
 [node name="DirectionalAudio" type="Node2D" unique_id=2054814738 node_paths=PackedStringArray("puerta_izquierda", "puerta_derecha", "left_button_off", "left_button_on", "right_button_off", "right_button_on", "left_button_fail", "right_button_fail", "vhs_sound", "agarrar", "encajar", "general", "ventilation", "puertas", "flashlight", "cameras", "heater", "luces", "electric_breakdown", "fuse_breakdown")]
 script = ExtResource("1_yh57f")

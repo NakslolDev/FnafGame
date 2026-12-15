@@ -25,30 +25,30 @@ uniform int wrapping_mode = 0;
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear;
 
 void fragment() {
-    float fB;
-    float fC;
+	float fB;
+	float fC;
 
-    vec2 posTex;
-    vec4 color = vec4(0.0, 0.0, 0.0, 1.0);
-    vec2 uv = SCREEN_UV;
-    vec2 ndir = normalize(direction);
-    float fac1 = abs(dot(uv - 0.5, normalize(ndir.yx))) * 2.0;
-    float fac2 = -dot(uv - 0.5, normalize(ndir)) * 2.0;
-    vec2 new_uv = uv + pow(fac1, sharpness) * fac2 * zoom * ndir;
-    switch (wrapping_mode)
-    {
-        case 2:
-            if (0.0 > new_uv.x || new_uv.x > 1.0 || 0.0 > new_uv.y || new_uv.y > 1.0)
-            {
-                COLOR = vec4(0);
-                break;
-            }
-        case 0:
-            new_uv = fract(new_uv);
-            // fall-through
-        case 1:
-            new_uv = clamp(new_uv, vec2(0), vec2(1));
-            COLOR = texture(SCREEN_TEXTURE, new_uv, 0.0);
-            break;
-    }
+	vec2 posTex;
+	vec4 color = vec4(0.0, 0.0, 0.0, 1.0);
+	vec2 uv = SCREEN_UV;
+	vec2 ndir = normalize(direction);
+	float fac1 = abs(dot(uv - 0.5, normalize(ndir.yx))) * 2.0;
+	float fac2 = -dot(uv - 0.5, normalize(ndir)) * 2.0;
+	vec2 new_uv = uv + pow(fac1, sharpness) * fac2 * zoom * ndir;
+	switch (wrapping_mode)
+	{
+		case 2:
+			if (0.0 > new_uv.x || new_uv.x > 1.0 || 0.0 > new_uv.y || new_uv.y > 1.0)
+			{
+				COLOR = vec4(0);
+				break;
+			}
+		case 0:
+			new_uv = fract(new_uv);
+			// fall-through
+		case 1:
+			new_uv = clamp(new_uv, vec2(0), vec2(1));
+			COLOR = texture(SCREEN_TEXTURE, new_uv, 0.0);
+			break;
+	}
 }

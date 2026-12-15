@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bt3oc2a6ercxt"]
 
-[ext_resource type="FontFile" uid="uid://bym37wdrs86t8" path="res://assets/fonts/I-pixel-u.ttf" id="1_y44nl"]
+[ext_resource type="FontFile" uid="uid://cpbxl6cd0tphk" path="res://assets/fonts/I-pixel-u.ttf" id="1_y44nl"]
 [ext_resource type="Script" uid="uid://cv8uvcc4caagu" path="res://Escenas/DeadMinigames/Bonnie/points_label.gd" id="2_8pyuv"]
 
 [node name="PointsLabel" type="Node2D" unique_id=92326659 node_paths=PackedStringArray("kill_timer", "label")]

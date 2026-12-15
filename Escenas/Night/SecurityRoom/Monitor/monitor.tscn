@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d1be8qmksuywc"]
+
+[ext_resource type="Texture2D" uid="uid://d2tfsch06xmcn" path="res://assets/Renders/office/Monitor/MonitorDark.png" id="1_6b2t8"]
+[ext_resource type="PackedScene" uid="uid://bbwpn6wcsl8yy" path="res://Escenas/Night/SecurityRoom/Monitor/monitor_screen.tscn" id="1_afl0b"]
+
+[node name="Monitor" type="Node2D" unique_id=152789987]
+
+[node name="MonitorScreen" parent="." unique_id=8889395 instance=ExtResource("1_afl0b")]
+position = Vector2(378, -83)
+
+[node name="OficinaRight_Dark" type="Sprite2D" parent="." unique_id=213242245 groups=["FlashlightPNG"]]
+position = Vector2(704, 0)
+texture = ExtResource("1_6b2t8")
+region_enabled = true
+region_rect = Rect2(0, 448, 1408, 1984)
+
+[node name="OficinaRight_Flahslight" type="Sprite2D" parent="." unique_id=787705999 groups=["LightPNG"]]
+position = Vector2(704, 0)
+texture = ExtResource("1_6b2t8")
+region_enabled = true
+region_rect = Rect2(0, 448, 1408, 1984)

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://pu61hnpwex35"]
+
+[ext_resource type="FontFile" uid="uid://dw184ht4m4itf" path="res://assets/fonts/nostalgia-pixel.ttf" id="1_fomka"]
+
+[node name="MonitorLabel" type="Label" unique_id=517254007]
+anchors_preset = -1
+anchor_right = 0.049000002
+anchor_bottom = 0.022000002
+offset_right = 0.91999817
+offset_bottom = 0.23999786
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_fomka")
+text = "Heater IIII"
+horizontal_alignment = 3

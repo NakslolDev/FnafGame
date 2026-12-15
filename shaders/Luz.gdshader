@@ -15,7 +15,7 @@ void fragment() {
 
 	float alpha = tex.a;
 
-    // Aplicar solo si el shader (linterna) está activado
+	// Aplicar solo si el shader (linterna) está activado
 	if (shader_enabled >= 0.5) {
 		if (dist > radio + fade_range) {
 			alpha = 0.0;
