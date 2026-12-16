@@ -118,6 +118,8 @@ void fragment()
 		roll_line = smoothstep(0.3, 0.9, sin(uv.y * roll_size - (time * roll_speed) ) );
 		// Create more lines of a different size and apply to the first set of lines. This creates a bit of variation.
 		roll_line *= roll_line * smoothstep(0.3, 0.9, sin(uv.y * roll_size * roll_variation - (time * roll_speed * roll_variation) ) );
+		// Intento de hacer las ondas pequeñas un poco mas grandes y las grandes menos comunes
+		roll_line = sqrt(roll_line) * abs(cos(time)) * (0.5 * abs(sin(PI*time)) + 0.25);
 		// Distort the UV where where the lines are
 		roll_uv = vec2(( roll_line * distort_intensity * (1.-UV.x)), 0.0);
 	}

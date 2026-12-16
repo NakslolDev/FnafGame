@@ -1139,6 +1139,7 @@ func _recalcular_energia():
 		Energy_Breakdown.emit()
 	if fusible_saltado or apagon:
 		energia_actualizada.emit()
+	consumption_act.emit()
 
 func _fusible_puede_salvar() -> bool:
 	return Items.objects["installed_fuse"] > 0 \
@@ -1152,6 +1153,7 @@ signal Energy_Breakdown # Se manda cuando salta la luz (apagón general)
 signal Fuse_Breakdown(nombre: String) # Se manda cuando un fusible salta y apaga un solo switch
 signal act_ai_state # Se manda cuando se actualiza la IA de los animatronicos. Normalmente cada hora
 signal energia_actualizada # Se manda cuando cambias un switch
+signal consumption_act # se manda cuando cambia consumption
 
 ##---Variables Minigame---#
 

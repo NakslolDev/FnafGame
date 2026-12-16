@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://v6jyxlu5payq" path="res://Escenas/Night/SecurityRoom/Back/FlashlightCharger/recargar_linterna.gd" id="1_8pogo"]
 [ext_resource type="Texture2D" uid="uid://px2exwiq3lca" path="res://assets/Renders/office/Flashlight/FlashlightDark.png" id="2_12qnk"]
+[ext_resource type="Texture2D" uid="uid://byhhgff0uttnr" path="res://assets/misc/FlashlightChargeIDKmeter/FlashlightMeter.png" id="3_6e3nr"]
 [ext_resource type="Script" uid="uid://objf8nej4ubl" path="res://Escenas/Night/SecurityRoom/Back/FlashlightCharger/area_2d_recargar_linterna.gd" id="3_i4dkt"]
+[ext_resource type="Texture2D" uid="uid://bqhuofvovk8ur" path="res://assets/misc/FlashlightChargeIDKmeter/FlashlightMeterFill.png" id="4_ca7vn"]
+[ext_resource type="Script" uid="uid://cp5eybm23khyb" path="res://Escenas/Night/SecurityRoom/Back/FlashlightCharger/flashlight_meter_fill.gd" id="5_15n2m"]
+[ext_resource type="Script" uid="uid://yya23cdyyhfm" path="res://Escenas/Night/RandomScriptsIDC/bright.gd" id="6_avn85"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i4dkt"]
 size = Vector2(279, 469)
@@ -18,6 +22,36 @@ position = Vector2(-328, 152)
 texture = ExtResource("2_12qnk")
 region_enabled = true
 region_rect = Rect2(5360, 1392, 144, 400)
+
+[node name="FlashlightMeter" type="Sprite2D" parent="Sprite" unique_id=1814629032]
+position = Vector2(-325, -67)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_6e3nr")
+
+[node name="FlashlightMeterFill" type="TextureProgressBar" parent="Sprite/FlashlightMeter" unique_id=2123874518]
+offset_left = -120.0
+offset_top = -30.0
+offset_right = 120.0
+offset_bottom = 30.0
+value = 88.0
+texture_progress = ExtResource("4_ca7vn")
+script = ExtResource("5_15n2m")
+
+[node name="FlashlightMeterBright" type="Sprite2D" parent="Sprite" unique_id=127035933]
+position = Vector2(-325, -67)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_6e3nr")
+script = ExtResource("6_avn85")
+metadata/_custom_type_script = "uid://yya23cdyyhfm"
+
+[node name="FlashlightMeterFill" type="TextureProgressBar" parent="Sprite/FlashlightMeterBright" unique_id=212705604]
+offset_left = -120.0
+offset_top = -30.0
+offset_right = 120.0
+offset_bottom = 30.0
+value = 88.0
+texture_progress = ExtResource("4_ca7vn")
+script = ExtResource("5_15n2m")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1844893614 groups=["interactable"]]
 script = ExtResource("3_i4dkt")
